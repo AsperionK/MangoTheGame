@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zbieranie Mango - Leaderboard Firebase</title> <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="upgradeModal">
+        <h3 id="upgradeModalTitle">Wybierz Ulepszenie!</h3>
+        <div id="upgradeOptionsContainer"></div>
+    </div>
+
+    <div id="pauseMenu">
+        <h3>PAUZA</h3>
+        <div class="volume-slider-container">
+            <label for="musicVolumeSlider">Głośność Muzyki:</label>
+            <input type="range" id="musicVolumeSlider" min="0" max="1" step="0.01">
+            <span class="volume-value" id="musicVolumeValue">100%</span>
+        </div>
+        <div class="volume-slider-container">
+            <label for="sfxVolumeSlider">Głośność Efektów:</label>
+            <input type="range" id="sfxVolumeSlider" min="0" max="1" step="0.01">
+            <span class="volume-value" id="sfxVolumeValue">100%</span>
+        </div>
+        <p class="resume-instruction">Naciśnij ESC, aby wznowić</p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script>
+      // Twoja unikalna konfiguracja projektu Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyB0sVMlEqoYwk-fp8ZGO9RdEX4qIZBF9T4", // Twój klucz API
+        authDomain: "cisk-mangiem-leaderboard.firebaseapp.com",
+        projectId: "cisk-mangiem-leaderboard",
+        storageBucket: "cisk-mangiem-leaderboard.appspot.com", // Poprawiona domena (zwykle .appspot.com)
+        messagingSenderId: "396552383147",
+        appId: "1:396552383147:web:5f1a4b55c0d8e83cc065ee",
+        measurementId: "G-DWRPEV9N53" // Dla Google Analytics (opcjonalny dla Firestore)
+      };
+
+      // Inicjalizacja Firebase
+      try {
+          firebase.initializeApp(firebaseConfig);
+          // Utworzenie globalnie dostępnego obiektu bazy danych Firestore
+          var db = firebase.firestore();
+          console.log("Firebase zainicjalizowano pomyślnie!");
+      } catch (error) {
+          console.error("Błąd inicjalizacji Firebase:", error);
+          // Informacja dla gracza, jeśli inicjalizacja się nie powiedzie
+          alert("Nie udało się połączyć z systemem wyników (Firebase). Leaderboard nie będzie dostępny.");
+          // Możesz też zablokować grę lub ukryć elementy związane z leaderboardem
+      }
+    </script>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
